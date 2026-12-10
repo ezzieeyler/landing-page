@@ -19,6 +19,43 @@
     --font-play: "Play", sans-serif;
   }
 </style>
+<style>
+  .image-viewer-trigger {
+    cursor: zoom-in;
+  }
+
+  #image-viewer {
+    max-width: 100vw;
+    max-height: 100vh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  #image-viewer::backdrop {
+    background: rgb(0 0 0 / 90%);
+  }
+
+  #image-viewer img {
+    display: block;
+    max-width: 95vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 0.75rem;
+  }
+
+  #image-viewer-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    border: 1px solid rgb(255 255 255 / 35%);
+    border-radius: 9999px;
+    padding: 0.4rem 0.8rem;
+    color: white;
+    background: rgb(23 20 18 / 85%);
+    cursor: pointer;
+  }
+</style>
   
   </head>
 
@@ -557,7 +594,13 @@
 
   </main>
 
+    <dialog id="image-viewer" aria-label="Full-size image">
+      <button id="image-viewer-close" type="button" aria-label="Close image">Close</button>
+      <img alt="" />
+    </dialog>
+
     <script src="script/navbar.js" type="text/javascript"></script>
+    <script src="script/image-viewer.js" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
