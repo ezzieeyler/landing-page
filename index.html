@@ -24,14 +24,14 @@
     cursor: zoom-in;
   }
 
-  #image-viewer {
+  #image-viewer[open] {
     display: flex;
     align-items: center;
     justify-content: center;
     max-width: 100vw;
     max-height: 100vh;
     padding: 0;
-    margin: 0 auto;
+    margin-inline: auto;
     border: 0;
     background: transparent;
   }
@@ -42,7 +42,6 @@
 
   #image-viewer img {
     display: block;
-    margin: 0 auto;
     max-width: 95vw;
     max-height: 90vh;
     object-fit: contain;
