@@ -27,9 +27,11 @@
   #image-viewer {
     display: flex;
     align-items: center;
+    justify-content: center;
     max-width: 100vw;
     max-height: 100vh;
     padding: 0;
+    margin: 0 auto;
     border: 0;
     background: transparent;
   }
@@ -40,6 +42,7 @@
 
   #image-viewer img {
     display: block;
+    margin: 0 auto;
     max-width: 95vw;
     max-height: 90vh;
     object-fit: contain;
@@ -61,7 +64,7 @@
   
   </head>
 
-  <body class="bg-[#171412] text-stone-200">
+  <body class="bg-[#171412] text-stone-200 w-full min-h-screen font-[family-name:var(--font-play)] flex flex-col overflow-x-hidden">
 
     <nav class="w-full bg-[#171412] border-b border-stone-800 font-[family-name:var(--font-pixelify)]">
       <div class="max-w-7xl mx-auto px-6 lg:px-8">
@@ -69,31 +72,34 @@
 
      
           <a href="#" class="text-2xl font-bold tracking-tight text-stone-100">
-           Ezzie<span class="text-amber-500">eyler</span>
+           Ezzie<span class="text-amber-500">Eyler</span>
           </a>
 
-          <!-- Desktop Nav -->
           <div class="hidden md:flex items-center gap-8">
             <a href="#profile" class="text-sm font-medium text-stone-400 hover:text-amber-600 transition-colors">
               Profile
             </a>
-            <a href="#about" class="text-sm font-medium text-stone-400 hover:text-amber-600 transition-colors">
-              About
-            </a>
             <a href="#projects" class="text-sm font-medium text-stone-400 hover:text-amber-600 transition-colors">
               Projects
+            </a>
+            <a href="#services" class="text-sm font-medium text-stone-400 hover:text-amber-600 transition-colors">
+              Services
             </a>
           </div>
 
           <!-- CTA -->
           <a
-            href="#contact"
-            class="hidden md:inline-flex items-center rounded-full bg-amber-800 px-5 py-2.5 text-sm font-semibold text-stone-100 hover:bg-amber-700 transition-colors"
+            href="https://wa.me/6283192680077"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden md:inline-flex items-center gap-2 rounded-full bg-green-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-green-600 transition-colors"
           >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+              <path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.8c0 2.08.54 4.1 1.57 5.88L.22 24l6.47-1.7a11.8 11.8 0 0 0 5.44 1.3h.01c6.5 0 11.8-5.3 11.8-11.8a11.74 11.74 0 0 0-3.42-8.32ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.84 1.01 1.03-3.74-.24-.38a9.77 9.77 0 0 1-1.5-5.2c0-5.42 4.42-9.83 9.84-9.83a9.77 9.77 0 0 1 6.96 2.88 9.77 9.77 0 0 1 2.88 6.97c0 5.42-4.41 9.84-9.83 9.84Zm5.4-7.37c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.38-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/>
+            </svg>
             Let's Talk
           </a>
 
-          <!-- Mobile -->
           <button
             id="menu-toggle"
             type="button"
@@ -102,7 +108,6 @@
             aria-expanded="false"
             aria-controls="mobile-menu"
           >
-            <!-- Open Icon -->
             <svg
               id="menu-open-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -115,7 +120,6 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
 
-            <!-- Close Icon -->
             <svg
               id="menu-close-icon"
               xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +134,6 @@
           </button>
         </div>
 
-        <!-- Mobile Navigation -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-stone-800 py-4">
           <div class="flex flex-col gap-1">
             <a href="#profile" class="mobile-link rounded-lg px-4 py-3 text-sm font-medium text-stone-400 hover:bg-stone-800 hover:text-amber-500 transition-colors">
@@ -142,22 +145,27 @@
             <a href="#projects" class="mobile-link rounded-lg px-4 py-3 text-sm font-medium text-stone-400 hover:bg-stone-800 hover:text-amber-500 transition-colors">
               Projects
             </a>
+            <a
+              href="https://wa.me/6283192680077"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mobile-link inline-flex items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-3 text-sm font-semibold text-white hover:bg-green-600 transition-colors"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+                <path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.62 0 .32 5.3.32 11.8c0 2.08.54 4.1 1.57 5.88L.22 24l6.47-1.7a11.8 11.8 0 0 0 5.44 1.3h.01c6.5 0 11.8-5.3 11.8-11.8a11.74 11.74 0 0 0-3.42-8.32ZM12.14 21.6h-.01a9.8 9.8 0 0 1-4.99-1.37l-.36-.21-3.84 1.01 1.03-3.74-.24-.38a9.77 9.77 0 0 1-1.5-5.2c0-5.42 4.42-9.83 9.84-9.83a9.77 9.77 0 0 1 6.96 2.88 9.77 9.77 0 0 1 2.88 6.97c0 5.42-4.41 9.84-9.83 9.84Zm5.4-7.37c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.47-2.4-1.49-.89-.79-1.49-1.77-1.67-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.38-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.3 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.18-1.42-.08-.13-.28-.2-.58-.35Z"/>
+              </svg>
+              Let's Talk
+            </a>
           </div>
         </div>
       </div>
     </nav>
 
   <main class="p-4">
-    <section class="flex flex-col items-center  mt-4 mb-12" id="profile">
-      <h1 class="text-3xl mb-2 font-[family-name:var(--font-pixelify)]">Profile</h1>
-      <p class="font-[family-name:var(--font-play)] text-center">Saya merupakan lulusan SMK jurusan Desain Komunikasi Visual (DKV) yang memiliki pengalaman dalam editing video, pembuatan konten digital, serta ketertarikan pada teknologi dan pengembangan web. Saya terbiasa belajar secara mandiri, beradaptasi dengan hal baru, dan berusaha menyelesaikan pekerjaan secara teliti serta bertanggung jawab. Saya memiliki motivasi untuk terus mengembangkan keterampilan, bekerja sama dalam tim, dan memberikan kontribusi positif bagi perusahaan. Saya terbuka terhadap berbagai kesempatan kerja yang sesuai dengan kemampuan dan potensi saya untuk terus berkembang secara profesional.</p>
-    </section>
-
     
-<section id="about" class="max-w-6xl mx-auto px-6 py-16">
+<section id="profile" class="max-w-6xl mx-auto px-6">
   <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
 
-    <!-- Profile Image -->
     <div class="flex justify-center md:justify-start">
       <img
         src="assets/images/profile.png"
@@ -166,34 +174,21 @@
       />
     </div>
 
-    <!-- About Content -->
     <div>
       <p class="text-amber-500 font-[family-name:var(--font-pixelify)] mb-3">
-        GET TO KNOW ME
+        PROFILE
       </p>
 
       <h2 class="text-3xl md:text-4xl leading-tight mb-6
         font-[family-name:var(--font-pixelify)]">
-        More about <span class="text-amber-500">me.</span>
+        get to know <span class="text-amber-500">me.</span>
       </h2>
 
       <div class="space-y-4 text-stone-400 leading-7
         font-[family-name:var(--font-play)]">
         <p>
-          Saya senang memahami bagaimana sesuatu bekerja,
-          mulai dari proses kreatif di balik desain hingga
+          Halo, saya Ezzieeyler, lulusan DKV yang mengerjakan website, desain, dan editing video dalam satu tangan. Latar belakang desain membuat website yang saya buat tidak hanya berfungsi, tetapi juga enak dilihat dan sesuai karakter usahamu. Cocok untuk cafe, toko, dan UMKM yang ingin tampil profesional serta lebih mudah dipesan pelanggan.esain hingga
           logika yang membangun sebuah website.
-        </p>
-
-        <p>
-          Saya menikmati proses belajar mandiri dan bersama-sama, mengeksplorasi
-          ide, dan mencari cara untuk mengubah ide menjadi
-          sesuatu yang nyata.
-        </p>
-
-        <p>
-          Bagi saya, setiap proyek dan pekerjaan adalah kesempatan untuk
-          berkembang, dan menemukan perspektif baru.
         </p>
       </div>
 
@@ -205,7 +200,7 @@
           Self-Learning
         </span>
         <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">
-          Adaptibility
+          Adaptive
         </span>
         <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">
           Teamwork
@@ -591,8 +586,100 @@
 
 </section>
 
+<section id="services" class="max-w-7xl mx-auto px-6 py-20">
+  <!-- Header section -->
+  <div class="mb-16">
+    <p class="text-amber-500 font-[family-name:var(--font-pixelify)] mb-3">
+      WHAT I CAN DO FOR YOU
+    </p>
 
-    
+    <h2 class="text-3xl md:text-5xl font-[family-name:var(--font-pixelify)]">
+      Services <span class="text-amber-500">I Offer.</span>
+    </h2>
+
+    <p class="mt-4 max-w-xl text-stone-400 leading-7 font-[family-name:var(--font-play)]">
+      Layanan yang saya tawarkan untuk membantu usaha dan proyek kreatifmu
+      tampil lebih profesional dan mudah ditemukan pelanggan.
+    </p>
+  </div>
+
+  <!-- Grid kartu layanan: 1 kolom di HP, 2 kolom di layar besar -->
+  <div class="grid gap-6 md:grid-cols-2">
+
+    <!-- Kartu 1: Web Development -->
+    <article class="flex flex-col border border-stone-700 rounded-2xl p-6">
+      <h3 class="text-xl font-[family-name:var(--font-pixelify)]">Web Development</h3>
+      <p class="mt-3 text-stone-400 leading-7 font-[family-name:var(--font-play)]">
+        Landing page, company profile, dan katalog produk dengan pemesanan
+        lewat WhatsApp. Tampil rapi di HP dan cepat dibuka.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Landing Page</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Company Profile</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Toko Online</span>
+      </div>
+      <a href="https://wa.me/62xxxxxxxxxx?text=Halo%2C%20saya%20tertarik%20dengan%20jasa%20pembuatan%20website"
+         class="mt-6 inline-block text-amber-500 hover:text-amber-400 font-[family-name:var(--font-play)]">
+        Konsultasi via WhatsApp
+      </a>
+    </article>
+
+    <!-- Kartu 2: Mobile Development -->
+    <article class="flex flex-col border border-stone-700 rounded-2xl p-6">
+      <h3 class="text-xl font-[family-name:var(--font-pixelify)]">Mobile App Development</h3>
+      <p class="mt-3 text-stone-400 leading-7 font-[family-name:var(--font-play)]">
+        Aplikasi Android untuk kebutuhan usaha atau organisasi, seperti absensi,
+        katalog, dan pencatatan data, lengkap dengan login dan database.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">React Native</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Expo</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Laravel</span>
+      </div>
+      <a href="https://wa.me/62xxxxxxxxxx?text=Halo%2C%20saya%20ingin%20konsultasi%20pembuatan%20aplikasi%20mobile"
+         class="mt-6 inline-block text-amber-500 hover:text-amber-400 font-[family-name:var(--font-play)]">
+        Konsultasi via WhatsApp
+      </a>
+    </article>
+
+    <!-- Kartu 3: Desain & Editing -->
+    <article class="flex flex-col border border-stone-700 rounded-2xl p-6">
+      <h3 class="text-xl font-[family-name:var(--font-pixelify)]">Desain &amp; Video Editing</h3>
+      <p class="mt-3 text-stone-400 leading-7 font-[family-name:var(--font-play)]">
+        Poster promosi, label produk, konten media sosial, dan video singkat
+        untuk Reels dan TikTok.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Graphic Design</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Video Editing</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Konten Digital</span>
+      </div>
+      <a href="https://wa.me/62xxxxxxxxxx?text=Halo%2C%20saya%20butuh%20jasa%20desain%20atau%20editing"
+         class="mt-6 inline-block text-amber-500 hover:text-amber-400 font-[family-name:var(--font-play)]">
+        Konsultasi via WhatsApp
+      </a>
+    </article>
+
+    <!-- Kartu 4: Maintenance -->
+    <article class="flex flex-col border border-stone-700 rounded-2xl p-6">
+      <h3 class="text-xl font-[family-name:var(--font-pixelify)]">Website Maintenance</h3>
+      <p class="mt-3 text-stone-400 leading-7 font-[family-name:var(--font-play)]">
+        Perawatan bulanan untuk website yang sudah jadi: backup, update keamanan,
+        perbaikan bug, dan perubahan konten. Berlaku juga untuk website buatan orang lain.
+      </p>
+      <div class="flex flex-wrap gap-2 mt-5">
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Backup</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Update Konten</span>
+        <span class="border border-stone-700 rounded-full px-3 py-1 text-sm text-stone-300">Perbaikan Bug</span>
+      </div>
+      <a href="https://wa.me/62xxxxxxxxxx?text=Halo%2C%20saya%20ingin%20tanya%20soal%20maintenance%20website"
+         class="mt-6 inline-block text-amber-500 hover:text-amber-400 font-[family-name:var(--font-play)]">
+        Konsultasi via WhatsApp
+      </a>
+    </article>
+
+  </div>
+</section>   
 
   </main>
 
